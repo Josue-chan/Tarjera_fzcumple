@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños Jefa Suprema!</title>
+    <!-- Tailwind CSS para el estilizado moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts para dar personalidad a cada sección -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Press+Start+2P&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(circle at center, #1e1b4b 0%, #030712 100%);
+            overflow-x: hidden;
+        }
+
+        /* Estilos de Papelería (Post-its con fuente manuscrita) */
+        .postit-font {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Estilos de Ciber (Retro gaming / Terminal de recibos) */
+        .cyber-font {
+            font-family: 'Press Start 2P', monospace;
+        }
+
+        /* Animación para que la impresora saque el ticket */
+        @keyframes printTicket {
+            0% {
+                max-height: 0;
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            100% {
+                max-height: 1000px;
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .print-animation {
+            animation: printTicket 1.5s cubic-bezier(0.1, 1, 0.1, 1) forwards;
+        }
+
+        /* Animación para el saco de boxeo */
+        @keyframes swingBag {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(12deg); }
+            50% { transform: rotate(-8deg); }
+            75% { transform: rotate(4deg); }
+        }
+
+        .swing-anim {
+            animation: swingBag 0.4s ease-in-out;
+            transform-origin: top center;
+        }
+
+        /* Estilo personalizado de barra de scroll discreta */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ec4899;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen pb-12">
+
+    <!-- Canvas de Confeti que cubre toda la pantalla -->
+    <canvas id="confetti-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-50"></canvas>
+
+    <!-- CABECERA PRINCIPAL -->
+    <header class="relative overflow-hidden pt-12 pb-8 px-4 text-center">
+        <!-- Luces neón de fondo temáticas de Ciber -->
+        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-72 h-72 bg-pink-500 rounded-full blur-[120px] opacity-30 pointer-events-none"></div>
+        <div class="absolute top-20 left-1/3 w-48 h-48 bg-cyan-400 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <!-- Distinciones y Corona -->
+            <div class="inline-flex items-center gap-2 bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase mb-4 shadow-lg shadow-pink-500/20">
+                👑 Jefa Suprema Multitask
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-pink-400 via-purple-400 to-cyan-400">
+                ¡FELIZ CUMPLEAÑOS!
+            </h1>
+            <p class="text-xl md:text-2xl font-light text-gray-300 mt-2 max-w-2xl mx-auto">
+                Para la líder más fuerte, organizada y tecnológica de este universo.
+            </p>
+
+            <!-- Acciones Rápidas de la Cabecera -->
+            <div class="flex flex-wrap justify-center gap-3 mt-6">
+                <button onclick="triggerConfettiExplosion()" class="bg-pink-600 hover:bg-pink-500 text-white font-bold py-2.5 px-6 rounded-xl shadow-lg shadow-pink-600/30 transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 text-sm">
+                    🎉 ¡Lanzar Confeti!
+                </button>
+                <button id="musicBtn" onclick="toggleBirthdayMusic()" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 py-2.5 px-5 rounded-xl transition flex items-center gap-2 text-sm">
+                    🎵 <span id="musicText">Tocar Música</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- DASHBOARD MULTITEMÁTICO -->
+    <main class="max-w-6xl mx-auto px-4 mt-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- ================= SECCIÓN 1: EL CIBER (Impresora de Tickets Interactiva) ================= -->
+        <section class="lg:col-span-4 bg-slate-900/80 border border-slate-800 rounded-3xl p-6 relative flex flex-col justify-between backdrop-blur-md shadow-2xl">
+            <!-- Decoraciones de Ciber -->
+            <div class="absolute top-3 right-3 flex gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+            </div>
+
+            <div>
+                <!-- Encabezado del Módulo -->
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="p-2.5 bg-cyan-500/10 rounded-xl text-cyan-400">
+                        <!-- Icono SVG de Computadora -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg text-white">El Ciber Rincón</h2>
+                        <p class="text-xs text-cyan-400 font-mono tracking-widest uppercase">INTERNET & SPEED</p>
+                    </div>
+                </div>
+
+                <p class="text-sm text-gray-400 mb-6">
+                    Presiona el botón para mandar una orden de impresión directa a nuestra caja térmica súper especial de cumpleaños.
+                </p>
+
+                <!-- Botón para Imprimir Ticket -->
+                <button onclick="printBirthdayTicket()" class="w-full py-3 bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold rounded-2xl shadow-lg shadow-cyan-500/20 transition transform active:scale-95 flex items-center justify-center gap-2">
+                    🖨️ ¡Imprimir Ticket de Felicidad!
+                </button>
+
+                <!-- TICKET DE CUMPLEAÑOS (Área animada donde aparece el ticket) -->
+                <div id="ticket-container" class="mt-6 hidden">
+                    <div class="bg-white text-slate-950 p-5 rounded-md shadow-2xl text-xs font-mono border-t-[6px] border-cyan-500 print-animation relative">
+                        <!-- Corte en zigzag del ticket usando SVG decorativo arriba -->
+                        <div class="text-center border-b border-dashed border-slate-400 pb-3 mb-3">
+                            <h3 class="font-black text-sm uppercase">CIBER-PAPELERÍA SUPREMA</h3>
+                            <p class="text-[10px] text-slate-500">Calle del Éxito #2026, Ofi-Fitness</p>
+                            <p class="text-[10px] text-slate-500" id="ticket-date"></p>
+                        </div>
+
+                        <!-- Ítems del recibo -->
+                        <div class="space-y-2 pb-3 mb-3 border-b border-dashed border-slate-400">
+                            <div class="flex justify-between">
+                                <span>1x JEFA LIDERAZGO NIVEL 100</span>
+                                <span>INVALUABLE</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>1x PACIENCIA INAGOTABLE IP</span>
+                                <span>$0.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>1x ENERGÍA DE GYM PRE-WORKOUT</span>
+                                <span>GRATIS</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>1x ORGANIZACIÓN PERFECTA (PAPEL)</span>
+                                <span>COMPLETO</span>
+                            </div>
+                        </div>
+
+                        <!-- Totales -->
+                        <div class="space-y-1 mb-4">
+                            <div class="flex justify-between font-bold text-sm">
+                                <span>SUBTOTAL:</span>
+                                <span>100% AMOR</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-sm text-pink-600">
+                                <span>TOTAL NETO:</span>
+                                <span>¡FELIZ CUMPLE!</span>
+                            </div>
+                        </div>
+
+                        <!-- Código de barras falso y nota -->
+                        <div class="text-center pt-2">
+                            <!-- Código de Barras SVG -->
+                            <svg class="mx-auto w-48 h-8 mb-2" viewBox="0 0 100 20" preserveAspectRatio="none">
+                                <rect width="2" height="20" fill="black" x="2"/>
+                                <rect width="1" height="20" fill="black" x="6"/>
+                                <rect width="3" height="20" fill="black" x="9"/>
+                                <rect width="1" height="20" fill="black" x="14"/>
+                                <rect width="4" height="20" fill="black" x="17"/>
+                                <rect width="2" height="20" fill="black" x="23"/>
+                                <rect width="1" height="20" fill="black" x="27"/>
+                                <rect width="3" height="20" fill="black" x="30"/>
+                                <rect width="1" height="20" fill="black" x="35"/>
+                                <rect width="2" height="20" fill="black" x="38"/>
+                                <rect width="3" height="20" fill="black" x="42"/>
+                                <rect width="1" height="20" fill="black" x="47"/>
+                                <rect width="4" height="20" fill="black" x="50"/>
+                                <rect width="2" height="20" fill="black" x="56"/>
+                                <rect width="1" height="20" fill="black" x="60"/>
+                                <rect width="3" height="20" fill="black" x="63"/>
+                                <rect width="1" height="20" fill="black" x="68"/>
+                                <rect width="2" height="20" fill="black" x="71"/>
+                                <rect width="4" height="20" fill="black" x="75"/>
+                                <rect width="1" height="20" fill="black" x="81"/>
+                                <rect width="3" height="20" fill="black" x="84"/>
+                                <rect width="1" height="20" fill="black" x="89"/>
+                                <rect width="2" height="20" fill="black" x="92"/>
+                                <rect width="3" height="20" fill="black" x="96"/>
+                            </svg>
+                            <span class="text-[9px] tracking-widest text-slate-500">LA_MEJOR_JEFA_DEL_MUNDO_2026</span>
+                            <p class="text-[10px] italic text-slate-600 mt-2">¡Gracias por inspirarnos día con día!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-xs text-gray-500 text-center mt-4">
+                * Generado en la súper red local del ciber.
+            </div>
+        </section>
+
+        <!-- ================= SECCIÓN 2: LA PAPELERÍA (Mural de Notas Adhesivas) ================= -->
+        <section class="lg:col-span-8 bg-slate-900/80 border border-slate-800 rounded-3xl p-6 relative flex flex-col backdrop-blur-md shadow-2xl">
+            <!-- Iconos de Papelería decorando -->
+            <div class="absolute top-4 right-4 flex gap-2">
+                <span class="text-xl">📎</span>
+                <span class="text-xl">✏️</span>
+                <span class="text-xl">✂️</span>
+            </div>
+
+            <!-- Cabecera del Módulo -->
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-2.5 bg-pink-500/10 rounded-xl text-pink-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="font-bold text-lg text-white">Mural de la Papelería</h2>
+                    <p class="text-xs text-pink-400 font-mono tracking-widest uppercase">POST-ITS DE BUENOS DESEOS</p>
+                </div>
+            </div>
+
+            <p class="text-sm text-gray-400 mb-6">
+                Toda papelería que se respete tiene los mejores post-its. ¡Lee las hermosas felicitaciones y buenas vibras que hay para ti en tu día especial!
+            </p>
+
+            <!-- CONTENEDOR DE POST-ITS (GRID DE NOTAS ADHESIVAS) -->
+            <div id="notes-board" class="grid grid-cols-2 sm:grid-cols-3 gap-4 overflow-y-auto max-h-[450px] p-2">
+                <!-- Las notas se insertarán dinámicamente con JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA CON MENSAJE -->
+    <footer class="max-w-4xl mx-auto px-4 mt-12 text-center">
+        <div class="p-6 bg-slate-950/40 rounded-3xl border border-slate-900/80">
+            <p class="text-sm text-gray-400">
+                Diseñado con todo el cariño digital y la precisión de una engrapadora de papelería.
+            </p>
+            <div class="mt-4 text-xs font-semibold text-pink-500 tracking-wider">
+                💻 CIBER Y 📎 PAPELERÍA • EDICIÓN ESPECIAL 2026
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // CONFIGURACIONES Y ESTADOS DE LA APP
+        let currentProgress = 0;
+        let routineInterval = null;
+        let selectedColor = 'yellow';
+        
+        // Notas predefinidas reales de la papelería
+        const defaultNotes = [
+            { id: 1, text: '¡Feliz cumple jefa! Gracias por tener siempre el internet más rápido y la mejor actitud del mundo.', color: 'yellow' },
+            { id: 2, text: '¡Mucho éxito en este nuevo año! Que te sobren plumones bonitos, post-its y buenas vibras siempre.', color: 'pink' },
+            { id: 3, text: '¡La más dedicada! Inspiras a todo el equipo dentro y fuera de la oficina. ¡A romperla este año!', color: 'green' },
+            { id: 4, text: 'Eres la prueba de que se puede ser una gran líder y una gran persona al mismo tiempo. ¡Felicidades!', color: 'blue' },
+            { id: 5, text: 'Que este cumpleaños esté lleno de alegrías, cero estrés y muchos momentos increíbles.', color: 'yellow' },
+            { id: 6, text: '¡A celebrar a la jefa suprema! Gracias por tu paciencia infinita y tu apoyo constante.', color: 'pink' },
+            { id: 7, text: 'Tu energía positiva ilumina la oficina. ¡Te deseamos un cumpleaños tan genial como tú!', color: 'green' },
+            { id: 8, text: 'Un año más de éxitos, metas cumplidas y de ser la mejor capitana para este barco. ¡Disfruta tu día!', color: 'blue' }
+        ];
+
+        // Array para almacenar notas activas
+        let customNotes = [...defaultNotes];
+
+        window.onload = function() {
+            // Cargar fecha actual en el recibo de Ciber
+            const dateSpan = document.getElementById('ticket-date');
+            if (dateSpan) {
+                const now = new Date();
+                dateSpan.textContent = `FECHA: ${now.toLocaleDateString()} ${now.toLocaleTimeString()}`;
+            }
+
+            // Cargar Notas Iniciales
+            renderNotes();
+
+            // Explosión de confeti de bienvenida
+            initConfetti();
+            triggerConfettiExplosion();
+        }
+
+        // ================= SISTEMA DE CONFETI DE ALTO RENDIMIENTO (Canvas) =================
+        let canvas = document.getElementById('confetti-canvas');
+        let ctx = canvas.getContext('2d');
+        let confettiPieces = [];
+        let animationFrameId;
+
+        function initConfetti() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+
+        class Confetti {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * -canvas.height;
+                this.size = Math.random() * 8 + 6;
+                this.speed = Math.random() * 4 + 3;
+                this.angle = Math.random() * 360;
+                this.spinSpeed = Math.random() * 4 - 2;
+                this.color = `hsl(${Math.random() * 360}, 80%, 60%)`;
+                this.shape = Math.random() > 0.5 ? 'circle' : 'square';
+            }
+
+            update() {
+                this.y += this.speed;
+                this.angle += this.spinSpeed;
+                if (this.y > canvas.height) {
+                    this.y = -10;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                if (this.shape === 'circle') {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                }
+                ctx.restore();
+            }
+        }
+
+        function triggerConfettiExplosion() {
+            confettiPieces = [];
+            for (let i = 0; i < 150; i++) {
+                confettiPieces.push(new Confetti());
+            }
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let active = false;
+            confettiPieces.forEach(p => {
+                p.update();
+                p.draw();
+                // Si aún están cayendo, sigue la animación
+                active = true;
+            });
+            if (active) {
+                animationFrameId = requestAnimationFrame(animateConfetti);
+            }
+        }
+
+        // ================= SISTEMA DE AUDIO (Web Audio API Synthesizer) =================
+        let audioCtx = null;
+        let isPlaying = false;
+        let musicTimeout = null;
+
+        // Notas para la melodía clásica de cumpleaños
+        // [frecuencia, duración en milisegundos]
+        const birthdayMelody = [
+            [261.63, 300], [261.63, 100], [293.66, 400], [261.63, 400], [349.23, 400], [329.63, 600],
+            [261.63, 300], [261.63, 100], [293.66, 400], [261.63, 400], [392.00, 400], [349.23, 600],
+            [261.63, 300], [261.63, 100], [523.25, 400], [440.00, 400], [349.23, 400], [329.63, 400], [293.66, 400],
+            [466.16, 300], [466.16, 100], [440.00, 400], [349.23, 400], [392.00, 400], [349.23, 600]
+        ];
+
+        function playTone(freq, duration) {
+            if (!audioCtx) return;
+            
+            let osc = audioCtx.createOscillator();
+            let gain = audioCtx.createGain();
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            // Sonido de Ciber/Consola Retro
+            osc.type = 'triangle'; 
+            osc.frequency.value = freq;
+            
+            gain.gain.setValueAtTime(0, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration/1000);
+            
+            osc.start(audioCtx.currentTime);
+            osc.stop(audioCtx.currentTime + duration/1000);
+        }
+
+        function playSequence(index = 0) {
+            if (!isPlaying || index >= birthdayMelody.length) {
+                isPlaying = false;
+                document.getElementById('musicText').textContent = "Tocar Música";
+                return;
+            }
+            
+            let [freq, dur] = birthdayMelody[index];
+            playTone(freq, dur);
+            
+            musicTimeout = setTimeout(() => {
+                playSequence(index + 1);
+            }, dur + 60);
+        }
+
+        function toggleBirthdayMusic() {
+            // Inicializar contexto de audio si no existe
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            if (isPlaying) {
+                isPlaying = false;
+                clearTimeout(musicTimeout);
+                document.getElementById('musicText').textContent = "Tocar Música";
+            } else {
+                isPlaying = true;
+                document.getElementById('musicText').textContent = "Detener Música";
+                playSequence(0);
+            }
+        }
+
+        // ================= ACCIONES DE LA SECCIÓN CIBER (Impresora de Ticket) =================
+        function printBirthdayTicket() {
+            const container = document.getElementById('ticket-container');
+            container.classList.remove('hidden');
+            
+            // Sonido de impresión retro
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            playTone(800, 100);
+            setTimeout(() => playTone(600, 120), 100);
+            setTimeout(() => playTone(900, 150), 250);
+
+            // Actualizar fecha
+            const dateSpan = document.getElementById('ticket-date');
+            const now = new Date();
+            dateSpan.textContent = `FECHA: ${now.toLocaleDateString()} ${now.toLocaleTimeString()}`;
+
+            triggerConfettiExplosion();
+        }
+
+        // ================= ACCIONES DE LA SECCIÓN PAPELERÍA (Mural de Post-its) =================
+        function renderNotes() {
+            const board = document.getElementById('notes-board');
+            board.innerHTML = '';
+
+            customNotes.forEach(note => {
+                let colorClass = '';
+                let borderClass = '';
+                
+                // Variación sutil en la rotación de cada nota para darle naturalidad
+                let randomRotation = (Math.random() * 4) - 2; 
+                
+                switch(note.color) {
+                    case 'yellow':
+                        colorClass = 'bg-yellow-200 text-slate-800';
+                        borderClass = 'border-yellow-300';
+                        break;
+                    case 'pink':
+                        colorClass = 'bg-pink-200 text-slate-800';
+                        borderClass = 'border-pink-300';
+                        break;
+                    case 'green':
+                        colorClass = 'bg-emerald-200 text-slate-800';
+                        borderClass = 'border-emerald-300';
+                        break;
+                    case 'blue':
+                        colorClass = 'bg-cyan-200 text-slate-800';
+                        borderClass = 'border-cyan-300';
+                        break;
+                }
+
+                board.innerHTML += `
+                    <div class="p-4 rounded-xl shadow-md ${colorClass} border ${borderClass} hover:rotate-[0deg] transition duration-200 flex flex-col justify-center min-h-[120px]" style="transform: rotate(${randomRotation}deg);">
+                        <p class="postit-font text-lg leading-tight font-bold text-center">"${note.text}"</p>
+                    </div>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>
